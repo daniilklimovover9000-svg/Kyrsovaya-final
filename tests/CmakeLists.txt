@@ -1,0 +1,25 @@
+cmake_minimum_required(VERSION 3.16)
+
+find_package(Qt6 REQUIRED COMPONENTS Core Test)
+
+set(TEST_TARGET notes_tests)
+
+# Добавляем тестовый исполняемый файл
+add_executable(${TEST_TARGET}
+    tests_src/main.cpp
+    tests_src/test_notemanager.h
+    tests_src/test_notemanager.cpp
+    ../src/note.h
+    ../src/note.cpp
+    ../src/notemanager.h
+    ../src/notemanager.cpp
+)
+
+target_include_directories(${TEST_TARGET} PRIVATE ../src)
+
+target_link_libraries(${TEST_TARGET} 
+    Qt6::Core
+    Qt6::Test
+)
+
+add_test(NAME ${TEST_TARGET} COMMAND ${TEST_TARGET})
